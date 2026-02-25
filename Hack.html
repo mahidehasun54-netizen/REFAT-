@@ -1,0 +1,201 @@
+<!html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>REFAT HACK PRO</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; font-family: 'Courier New', monospace; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        #floating-box {
+            position: absolute;
+            top: 150px;
+            left: 30px;
+            width: 180px;
+            background: rgba(0, 0, 0, 0.9);
+            color: #00ffcc;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            z-index: 10000;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+            border: 2px solid #00ffcc;
+            touch-action: none;
+        }
+
+        .handle {
+            width: 100%;
+            padding: 6px 0;
+            background: #00ffcc;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            cursor: move;
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        input[type="password"] {
+            width: 85%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #00ffcc;
+            background: #111;
+            color: #fff;
+            text-align: center;
+        }
+
+        button {
+            background: #00ffcc;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #prediction-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            margin: 10px 0;
+            min-height: 40px;
+        }
+
+        #timer-box {
+            font-size: 14px;
+            color: #ff3e3e;
+            font-weight: bold;
+            margin-top: 10px;
+            border-top: 1px solid #444;
+            padding-top: 8px;
+        }
+
+        .updating {
+            font-size: 18px !important;
+            color: #eccc68 !important;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <iframe src="https://dkwin9.com/#/register?invitationCode=327681683608"></iframe>
+
+    <div id="floating-box">
+        <div class="handle">REFAT HACK</div>
+        
+        <div id="login-screen">
+            <input type="password" id="pass" placeholder="PASSWORD">
+            <br>
+            <button onclick="unlock()">LOGIN</button>
+        </div>
+
+        <div id="display-screen" style="display: none;">
+            <div id="prediction-text">READY</div>
+            <div id="timer-box">Next Update: <span id="seconds">30</span>s</div>
+        </div>
+    </div>
+
+    <script>
+        // --- DRAG LOGIC ---
+        const box = document.getElementById("floating-box");
+        let isDragging = false, startX, startY;
+
+        const start = (e) => {
+            isDragging = true;
+            const event = e.type.includes('touch') ? e.touches[0] : e;
+            startX = event.clientX - box.offsetLeft;
+            startY = event.clientY - box.offsetTop;
+        };
+
+        const move = (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const event = e.type.includes('touch') ? e.touches[0] : e;
+            box.style.left = (event.clientX - startX) + "px";
+            box.style.top = (event.clientY - startY) + "px";
+        };
+
+        const end = () => isDragging = false;
+
+        box.addEventListener("mousedown", start);
+        box.addEventListener("touchstart", start, { passive: false });
+        document.addEventListener("mousemove", move);
+        document.addEventListener("touchmove", move, { passive: false });
+        document.addEventListener("mouseup", end);
+        document.addEventListener("touchend", end);
+
+        // --- CORE LOGIC ---
+        let lastResult = "";
+        let sameCount = 0;
+        let timeLeft = 30;
+
+        function unlock() {
+            if (document.getElementById("pass").value === "5472") {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("display-screen").style.display = "block";
+                startGlobalTimer();
+            } else { alert("Access Denied!"); }
+        }
+
+        function startGlobalTimer() {
+            setInterval(() => {
+                const now = new Date();
+                const target = new Date();
+                target.setHours(16, 14, 30, 0);
+
+                if (now >= target) {
+                    runCountdown();
+                } else {
+                    document.getElementById("prediction-text").innerText = "WAITING";
+                    document.getElementById("seconds").innerText = "--";
+                }
+            }, 1000);
+        }
+
+        function runCountdown() {
+            if (timeLeft > 0) {
+                timeLeft--;
+                document.getElementById("seconds").innerText = timeLeft;
+                
+                // Show "UPDATING" when 3 seconds left
+                if (timeLeft <= 3 && timeLeft > 0) {
+                    document.getElementById("prediction-text").innerText = "UPDATING...";
+                    document.getElementById("prediction-text").className = "updating";
+                }
+            } else {
+                generateResult();
+                timeLeft = 30; // Reset to 30s
+            }
+        }
+
+        function generateResult() {
+            const display = document.getElementById("prediction-text");
+            display.className = ""; // Remove updating class
+            let newResult = "";
+            const options = ["BIG", "SMALL"];
+
+            // Prevent more than 2 mins same result (4 rounds)
+            if (sameCount >= 3) {
+                newResult = (lastResult === "BIG") ? "SMALL" : "BIG";
+                sameCount = 0;
+            } else {
+                newResult = options[Math.floor(Math.random() * 2)];
+                if (newResult === lastResult) sameCount++;
+                else sameCount = 0;
+            }
+
+            lastResult = newResult;
+            display.innerText = newResult;
+        }
+    </script>
+</body>
+</html>
